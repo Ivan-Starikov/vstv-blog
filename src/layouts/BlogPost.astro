@@ -27,26 +27,35 @@ const { title, description, pubDate, updatedDate } = Astro.props;
         text-align: center;
       }
 
-      .date {
-        font-size: 1.2rem;
+      h1 {
+        margin-top: 0;
       }
-		</style>
+
+      .date {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .post {
+        ul, ol {
+          margin-left: 2rem;
+          margin-bottom: 1rem;
+        }
+
+        ul {
+          list-style-type: disc;
+        }
+      }
+    </style>
 	</head>
 
-	<body>
+	<body class="post">
 		<Header />
 		<main>
 			<article>
         <div class="title">
           <div class="date">
             <FormattedDate date={pubDate} />
-            {
-              updatedDate && (
-                <div class="last-updated-on">
-                  Last updated on <FormattedDate date={updatedDate} />
-                </div>
-              )
-            }
           </div>
           <h1>{title}</h1>
         </div>

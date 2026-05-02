@@ -1,13 +1,14 @@
-// @ts-check
-
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
-// https://astro.build/config
 export default defineConfig({
 	site: 'https://example.com',
 	integrations: [mdx(), sitemap()],
+  image: {
+    layout: 'constrained',
+    responsiveStyles: true,
+  },
 	fonts: [
 		{
 			provider: fontProviders.local(),
@@ -22,6 +23,12 @@ export default defineConfig({
 						style: 'normal',
 						display: 'swap',
 					},
+          {
+            src: ['./src/assets/fonts/GolosText-SemiBold.woff2'],
+            weight: 500,
+            style: 'normal',
+            display: 'swap',
+          },
 					{
 						src: ['./src/assets/fonts/GolosText-Bold.woff2'],
 						weight: 700,
